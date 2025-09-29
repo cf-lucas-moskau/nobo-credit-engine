@@ -20,7 +20,7 @@
 
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone git@github.com:cf-lucas-moskau/nobo-credit-engine.git
 cd credit-engine
 ```
 
