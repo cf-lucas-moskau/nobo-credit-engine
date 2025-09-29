@@ -1,0 +1,13 @@
+  {
+    "application_id": 111,
+    "product_type": "car_loan",
+    "age": 46,
+    "gross_income_annual": 730000,
+    "total_sum_debt": 305000,
+    "housing_cost_monthly": 14300,
+    "debt_cost_monthly": 6000,
+    "transportation_cost_monthly": 720,
+    "number_of_children": 2,
+    "credit_score": 695,
+    "has_payment_remarks": false
+  }
