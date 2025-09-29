@@ -16,7 +16,7 @@
 ```bash
 # Clone the repository
 git clone git@github.com:cf-lucas-moskau/nobo-credit-engine.git
-cd credit-engine
+cd nobo-credit-engine
 ```
 
 ### Prerequisites
@@ -38,6 +38,7 @@ make cli-one      # Test single application
 make cli-batch    # Test batch application
 
 # Option 2: Using uv directly (if you don't have make)
+uv pip install -e .[dev]  # Install dependencies first
 uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000  # Start server
 uv run pytest -q --cov=credit_engine --cov-report=term-missing   # Run tests
 uv run ruff check . && uv run black --check .                    # Check code quality
