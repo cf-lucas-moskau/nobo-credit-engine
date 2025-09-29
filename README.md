@@ -11,12 +11,7 @@
 
 ## How to get this running
 
-### Prerequisites
-
-- Python 3.11+
-- uv as package manager
-
-### clone the repo
+#### clone the repo
 
 ```bash
 # Clone the repository
@@ -24,16 +19,30 @@ git clone git@github.com:cf-lucas-moskau/nobo-credit-engine.git
 cd credit-engine
 ```
 
+### Prerequisites
+
+- **Python 3.11+**
+- **uv** (Python package manager) - [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
+- **make** (optional, for convenience commands)
+- **Docker** (optional, for containerized deployment)
+
 ### run the app
 
 ```bash
 # Daily development (no Docker)
-# Make just uses uv under the hood
+# Option 1: Using make (convenience commands)
 make dev          # Start local server
 make test         # Run tests
 make lint         # Check code quality
 make cli-one      # Test single application
 make cli-batch    # Test batch application
+
+# Option 2: Using uv directly (if you don't have make)
+uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000  # Start server
+uv run pytest -q --cov=credit_engine --cov-report=term-missing   # Run tests
+uv run ruff check . && uv run black --check .                    # Check code quality
+uv run python -m cli.main --file data/one_app.json               # Test single app
+uv run python -m cli.main --batch data/many_apps.json            # Test batch apps
 
 # Production deployment (with Docker, also works locally ofc)
 docker build -t credit-engine .
